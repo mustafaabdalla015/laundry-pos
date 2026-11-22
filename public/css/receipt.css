@@ -1,0 +1,318 @@
+/* ==============================================================
+   Thermal Receipt Styles for Laundry Management System
+   Supports 80mm and 58mm Thermal Printers with Arabic RTL
+   ============================================================== */
+
+.receipt-preview-container {
+    background: #525659;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.receipt-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    align-items: center;
+}
+
+.receipt-paper {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, 'Cairo', sans-serif;
+    line-height: 1.35;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    margin: 0 auto;
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+/* 80mm Thermal Paper Standard (printable area ~72-78mm) */
+.receipt-paper.paper-80mm {
+    width: 78mm;
+    min-height: 100mm;
+    padding: 4mm 3mm;
+    font-size: 12px;
+}
+
+/* 58mm Thermal Paper Standard (printable area ~48-54mm) */
+.receipt-paper.paper-58mm {
+    width: 56mm;
+    min-height: 80mm;
+    padding: 3mm 2mm;
+    font-size: 10.5px;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 1px dashed #000000;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+.receipt-logo {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.receipt-shop-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 2px 0;
+}
+
+.receipt-paper.paper-58mm .receipt-shop-name {
+    font-size: 13.5px;
+}
+
+.receipt-shop-info {
+    font-size: 11px;
+    color: #222222;
+    margin: 1px 0;
+}
+
+.receipt-paper.paper-58mm .receipt-shop-info {
+    font-size: 9.5px;
+}
+
+.receipt-title-box {
+    text-align: center;
+    margin: 6px 0;
+    padding: 3px 0;
+    background: #f0f0f0;
+    border: 1px solid #000000;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.receipt-paper.paper-58mm .receipt-title-box {
+    font-size: 11px;
+    padding: 2px 0;
+}
+
+.receipt-meta-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #000000;
+    padding-bottom: 6px;
+}
+
+.receipt-paper.paper-58mm .receipt-meta-grid {
+    font-size: 9.5px;
+    gap: 2px;
+}
+
+.receipt-meta-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.receipt-meta-row .label {
+    font-weight: 600;
+}
+
+.receipt-barcode-box {
+    text-align: center;
+    margin: 6px 0;
+}
+
+.receipt-barcode-box svg {
+    max-width: 95%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.receipt-order-num-text {
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+/* Items Table */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.receipt-paper.paper-58mm .receipt-table {
+    font-size: 9.5px;
+}
+
+.receipt-table th {
+    border-bottom: 1px solid #000000;
+    border-top: 1px solid #000000;
+    padding: 4px 1px;
+    text-align: right;
+    font-weight: 700;
+}
+
+.receipt-table td {
+    padding: 4px 1px;
+    vertical-align: top;
+    border-bottom: 1px dotted #cccccc;
+}
+
+.receipt-table .text-center {
+    text-align: center;
+}
+
+.receipt-table .text-left {
+    text-align: left;
+}
+
+.receipt-item-condition {
+    display: block;
+    font-size: 9.5px;
+    color: #444444;
+    font-style: italic;
+    margin-top: 1px;
+}
+
+.receipt-paper.paper-58mm .receipt-item-condition {
+    font-size: 8.5px;
+}
+
+/* Totals Summary */
+.receipt-totals {
+    border-top: 1px dashed #000000;
+    padding-top: 6px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+}
+
+.receipt-paper.paper-58mm .receipt-totals {
+    font-size: 10px;
+    padding-top: 4px;
+}
+
+.receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.receipt-grand-total {
+    font-size: 14px;
+    font-weight: 800;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    padding: 4px 0;
+    margin: 4px 0;
+}
+
+.receipt-paper.paper-58mm .receipt-grand-total {
+    font-size: 12px;
+    padding: 3px 0;
+}
+
+.receipt-balance-row {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.receipt-status-badge {
+    text-align: center;
+    font-weight: bold;
+    padding: 3px;
+    margin: 6px 0;
+    border: 1px solid #000000;
+    font-size: 12px;
+}
+
+.receipt-paper.paper-58mm .receipt-status-badge {
+    font-size: 10.5px;
+}
+
+.receipt-qr-box {
+    text-align: center;
+    margin: 8px 0;
+}
+
+.receipt-qr-box img {
+    width: 90px;
+    height: 90px;
+}
+
+.receipt-paper.paper-58mm .receipt-qr-box img {
+    width: 75px;
+    height: 75px;
+}
+
+.receipt-footer-text {
+    text-align: center;
+    font-size: 9.5px;
+    border-top: 1px dashed #000000;
+    padding-top: 6px;
+    margin-top: 6px;
+    white-space: pre-line;
+    color: #333333;
+}
+
+.receipt-paper.paper-58mm .receipt-footer-text {
+    font-size: 8.5px;
+}
+
+/* ==============================================================
+   PRINT MEDIA RULES
+   Optimized specifically for 80mm & 58mm thermal rolls
+   ============================================================== */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #print-section,
+    #print-section * {
+        visibility: visible;
+    }
+
+    #print-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+    }
+
+    .receipt-preview-container {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+    }
+
+    .receipt-controls {
+        display: none !important;
+    }
+
+    .receipt-paper {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    @page {
+        margin: 0;
+        size: auto;
+    }
+}
