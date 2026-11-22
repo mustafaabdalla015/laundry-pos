@@ -129,7 +129,7 @@ async function loadFinancialReportData() {
             } else {
                 expList.innerHTML = data.expenses_summary.by_category.map(c => `
                     <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;">
-                        <span>🏷️ ${escapeHtml(c.category)} (${c.count} سند)</span>
+                        <span>${escapeHtml(c.category)} (${c.count} سند)</span>
                         <strong style="color:#dc2626;">${parseFloat(c.total_amount).toFixed(2)} ${currency}</strong>
                     </div>
                 `).join('');
@@ -179,7 +179,7 @@ async function loadOverdueOrdersReport() {
         if (orders.length === 0) {
             container.innerHTML = `
                 <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;padding:14px;border-radius:8px;text-align:center;font-weight:700;">
-                    🎉 ممتاز! لا توجد أي طلبات متأخرة عن موعد التسليم حالياً.
+                    ممتاز! لا توجد أي طلبات متأخرة عن موعد التسليم حالياً.
                 </div>
             `;
             return;
@@ -189,7 +189,7 @@ async function loadOverdueOrdersReport() {
 
         container.innerHTML = `
             <div style="background:#fff1f2;border:1px solid #fecdd3;padding:12px 16px;border-radius:8px;margin-bottom:12px;display:flex;align-items:center;gap:10px;color:#9f1239;">
-                <span style="font-size:20px;">⚠️</span>
+                <span style="font-size:20px;"></span>
                 <strong>يوجد ${orders.length} طلبات تجاوزت موعد التسليم المحدد وتحتاج إلى متابعة عاجلة:</strong>
             </div>
             <div class="table-responsive">
@@ -209,13 +209,13 @@ async function loadOverdueOrdersReport() {
                         ${orders.map(o => `
                             <tr>
                                 <td><strong>${o.order_number}</strong></td>
-                                <td>${escapeHtml(o.customer_name)} (📞 ${escapeHtml(o.customer_phone)})</td>
+                                <td>${escapeHtml(o.customer_name)} (هاتف: ${escapeHtml(o.customer_phone)})</td>
                                 <td>${new Date(o.expected_delivery_date).toLocaleString('ar-SA')}</td>
                                 <td><span class="badge badge-unpaid">متأخر ${Math.max(1, o.hours_overdue)} ساعة</span></td>
                                 <td><span class="badge ${o.status_info?.badgeClass || ''}">${o.status_info?.label || o.status}</span></td>
                                 <td>${parseFloat(o.total_amount).toFixed(2)} ${currency}</td>
                                 <td>
-                                    <button class="btn btn-sm btn-primary" onclick="openOrderDetailsModal(${o.id})">متابعة 🔍</button>
+                                    <button class="btn btn-sm btn-primary" onclick="openOrderDetailsModal(${o.id})">متابعة </button>
                                 </td>
                             </tr>
                         `).join('')}

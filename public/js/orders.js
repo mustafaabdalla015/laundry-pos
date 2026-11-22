@@ -68,9 +68,9 @@ function renderOrdersTable() {
                 </td>
                 <td>
                     <div style="display:flex;gap:4px;">
-                        <button class="btn btn-sm btn-outline" onclick="openOrderDetailsModal(${order.id})" title="عرض التفاصيل">👁️</button>
-                        <button class="btn btn-sm btn-outline" onclick="openReceiptModal(${order.id})" title="طباعة الفاتورة">🖨️</button>
-                        ${isAdmin ? `<button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="deleteOrderConfirm(${order.id}, '${order.order_number}')" title="حذف الطلب">🗑️</button>` : ''}
+                        <button class="btn btn-sm btn-outline" onclick="openOrderDetailsModal(${order.id})" title="عرض التفاصيل">عرض</button>
+                        <button class="btn btn-sm btn-outline" onclick="openReceiptModal(${order.id})" title="طباعة الفاتورة"></button>
+                        ${isAdmin ? `<button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="deleteOrderConfirm(${order.id}, '${order.order_number}')" title="حذف الطلب">حذف</button>` : ''}
                     </div>
                 </td>
             </tr>
@@ -97,7 +97,7 @@ async function openOrderDetailsModal(orderId) {
                 <td>
                     <strong>${escapeHtml(i.item_name)}</strong>
                     <div style="font-size:11px;color:#64748b;">${escapeHtml(i.service_type)}</div>
-                    ${i.condition_notes ? `<div style="font-size:11.5px;color:#d97706;margin-top:2px;">⚠️ ملاحظة القطعة: ${escapeHtml(i.condition_notes)}</div>` : ''}
+                    ${i.condition_notes ? `<div style="font-size:11.5px;color:#d97706;margin-top:2px;">تنبيه: ملاحظة القطعة: ${escapeHtml(i.condition_notes)}</div>` : ''}
                 </td>
                 <td style="text-align:center;">${i.quantity}</td>
                 <td style="text-align:center;">${parseFloat(i.unit_price).toFixed(2)}</td>
@@ -126,8 +126,8 @@ async function openOrderDetailsModal(orderId) {
                     <div style="font-size:12px;color:#64748b;">العميل: ${escapeHtml(order.customer_name)} | هاتف: ${escapeHtml(order.customer_phone)}</div>
                 </div>
                 <div style="display:flex;gap:6px;">
-                    <button class="btn btn-sm btn-primary" onclick="openReceiptModal(${order.id})">🖨️ طباعة الفاتورة</button>
-                    ${order.status === 'ready' || order.remaining_balance > 0 ? `<button class="btn btn-sm btn-success" onclick="closeOrderDetailsModal(); goToPickupDesk('${order.order_number}')">تسليم وتحصيل 🤝</button>` : ''}
+                    <button class="btn btn-sm btn-primary" onclick="openReceiptModal(${order.id})">طباعة الفاتورة</button>
+                    ${order.status === 'ready' || order.remaining_balance > 0 ? `<button class="btn btn-sm btn-success" onclick="closeOrderDetailsModal(); goToPickupDesk('${order.order_number}')">تسليم وتحصيل </button>` : ''}
                 </div>
             </div>
 
@@ -165,11 +165,11 @@ async function openOrderDetailsModal(orderId) {
                 <div style="font-weight:700;font-size:13px;margin-bottom:6px;">تغيير مرحلة الطلب يدوياً:</div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                     <button class="btn btn-sm btn-outline" onclick="changeOrderStageModal(${order.id}, 'received')">مستلم</button>
-                    <button class="btn btn-sm btn-outline" style="color:#7c3aed;" onclick="changeOrderStageModal(${order.id}, 'washing')">قيد الغسيل 🧼</button>
-                    <button class="btn btn-sm btn-outline" style="color:#d97706;" onclick="changeOrderStageModal(${order.id}, 'ironing')">قيد الكي 👔</button>
-                    <button class="btn btn-sm btn-outline" style="color:#16a34a;" onclick="changeOrderStageModal(${order.id}, 'ready')">جاهز للاستلام ✨</button>
-                    <button class="btn btn-sm btn-outline" style="color:#475569;" onclick="changeOrderStageModal(${order.id}, 'delivered')">تم التسليم 🤝</button>
-                    <button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="changeOrderStageModal(${order.id}, 'cancelled')">إلغاء الطلب ❌</button>
+                    <button class="btn btn-sm btn-outline" style="color:#7c3aed;" onclick="changeOrderStageModal(${order.id}, 'washing')">قيد الغسيل </button>
+                    <button class="btn btn-sm btn-outline" style="color:#d97706;" onclick="changeOrderStageModal(${order.id}, 'ironing')">قيد الكي </button>
+                    <button class="btn btn-sm btn-outline" style="color:#16a34a;" onclick="changeOrderStageModal(${order.id}, 'ready')">جاهز للاستلام </button>
+                    <button class="btn btn-sm btn-outline" style="color:#475569;" onclick="changeOrderStageModal(${order.id}, 'delivered')">تم التسليم </button>
+                    <button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="changeOrderStageModal(${order.id}, 'cancelled')">إلغاء الطلب </button>
                 </div>
             </div>
 

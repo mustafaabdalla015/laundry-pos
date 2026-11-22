@@ -51,7 +51,7 @@ async function searchPickupOrders() {
                     ${results.map(r => `
                         <div class="card-item" style="padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="loadPickupOrderDetails(${r.id})">
                             <div>
-                                <strong>${r.order_number}</strong> - 👤 ${escapeHtml(r.customer_name)} (📞 ${escapeHtml(r.customer_phone)})
+                                <strong>${r.order_number}</strong> - ${escapeHtml(r.customer_name)} (هاتف: ${escapeHtml(r.customer_phone)})
                             </div>
                             <div>
                                 <span class="badge ${r.status_info?.badgeClass || ''}">${r.status_info?.label || r.status}</span>
@@ -99,7 +99,7 @@ function renderActivePickupOrder() {
         <tr>
             <td>
                 <strong>${escapeHtml(i.item_name)}</strong> (${escapeHtml(i.service_type)})
-                ${i.condition_notes ? `<div style="font-size:11.5px;color:#d97706;">⚠️ ملاحظة: ${escapeHtml(i.condition_notes)}</div>` : ''}
+                ${i.condition_notes ? `<div style="font-size:11.5px;color:#d97706;">تنبيه: ملاحظة: ${escapeHtml(i.condition_notes)}</div>` : ''}
             </td>
             <td style="text-align:center;">${i.quantity}</td>
             <td style="text-align:center;">${parseFloat(i.unit_price).toFixed(2)}</td>
@@ -129,15 +129,15 @@ function renderActivePickupOrder() {
             <div style="background:#f8fafc;border-radius:8px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                 <div>
                     <div style="font-size:12px;color:#64748b;">بيانات العميل</div>
-                    <div style="font-size:16px;font-weight:800;color:#0f172a;">👤 ${escapeHtml(order.customer_name)}</div>
-                    <div style="font-size:13px;color:#334155;">📞 ${escapeHtml(order.customer_phone)}</div>
+                    <div style="font-size:16px;font-weight:800;color:#0f172a;">${escapeHtml(order.customer_name)}</div>
+                    <div style="font-size:13px;color:#334155;">هاتف: ${escapeHtml(order.customer_phone)}</div>
                 </div>
                 <div>
                     <div style="font-size:12px;color:#64748b;">موعد التسليم المتوقع</div>
-                    <div style="font-size:14px;font-weight:700;">🕒 ${new Date(order.expected_delivery_date).toLocaleString('ar-SA')}</div>
+                    <div style="font-size:14px;font-weight:700;">${new Date(order.expected_delivery_date).toLocaleString('ar-SA')}</div>
                 </div>
                 <div>
-                    <button class="btn btn-sm btn-outline" onclick="openReceiptModal(${order.id})">🖨️ طباعة الفاتورة</button>
+                    <button class="btn btn-sm btn-outline" onclick="openReceiptModal(${order.id})">طباعة الفاتورة</button>
                 </div>
             </div>
 
@@ -182,7 +182,7 @@ function renderActivePickupOrder() {
             <!-- Action Area -->
             ${isDelivered ? `
                 <div style="background:#dcfce7;border:1px solid #86efac;color:#15803d;padding:14px;border-radius:8px;text-align:center;font-weight:700;">
-                    ✅ تم تسليم هذا الطلب للعميل بنجاح بتاريخ: ${order.delivered_at ? new Date(order.delivered_at).toLocaleString('ar-SA') : 'سابقاً'}
+                    تم تسليم هذا الطلب للعميل بنجاح بتاريخ: ${order.delivered_at ? new Date(order.delivered_at).toLocaleString('ar-SA') : 'سابقاً'}
                 </div>
             ` : `
                 <div style="border-top:1px solid #e2e8f0;padding-top:18px;">
@@ -210,11 +210,11 @@ function renderActivePickupOrder() {
                         </div>
 
                         <button class="btn btn-primary btn-lg btn-block" onclick="executePickupSettlement(${order.id})">
-                            💰 تحصيل المبلغ المتبقي (${remaining.toFixed(2)} ${currency}) وتسليم الملابس للعميل 🤝
+                            تحصيل المبلغ المتبقي (${remaining.toFixed(2)} ${currency}) وتسليم الملابس للعميل 
                         </button>
                     ` : `
                         <button class="btn btn-success btn-lg btn-block" onclick="executeDirectDelivery(${order.id})">
-                            ✅ تسليم الملابس للعميل (الطلب مدفوع بالكامل مسبقاً) 🤝
+                            تسليم الملابس للعميل (الطلب مدفوع بالكامل مسبقاً) 
                         </button>
                     `}
                 </div>

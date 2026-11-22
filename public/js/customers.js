@@ -30,7 +30,7 @@ function renderCustomersTable() {
     tbody.innerHTML = customersList.map(c => `
         <tr>
             <td><strong>${escapeHtml(c.name)}</strong></td>
-            <td>📞 ${escapeHtml(c.phone)}</td>
+            <td>هاتف: ${escapeHtml(c.phone)}</td>
             <td>${escapeHtml(c.address || '-')}</td>
             <td style="text-align:center;">${c.total_orders} طلب</td>
             <td>${parseFloat(c.total_spent || 0).toFixed(2)} ${currency}</td>
@@ -39,8 +39,8 @@ function renderCustomersTable() {
             </td>
             <td>
                 <div style="display:flex;gap:4px;">
-                    <button class="btn btn-sm btn-outline" onclick="openEditCustomerModal(${c.id})" title="تعديل">✏️</button>
-                    <button class="btn btn-sm btn-outline" onclick="startOrderForCustomer(${c.id})" title="إنشاء طلب للعميل">🧺 طلب جديد</button>
+                    <button class="btn btn-sm btn-outline" onclick="openEditCustomerModal(${c.id})" title="تعديل"></button>
+                    <button class="btn btn-sm btn-outline" onclick="startOrderForCustomer(${c.id})" title="إنشاء طلب للعميل"> طلب جديد</button>
                 </div>
             </td>
         </tr>

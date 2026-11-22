@@ -52,7 +52,7 @@ function renderExpensesTable() {
             <td style="font-size:12px;">${escapeHtml(e.creator_name || 'الموظف')}</td>
             <td>
                 ${isAdmin ? `
-                    <button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="deleteExpenseConfirm(${e.id})" title="حذف">🗑️</button>
+                    <button class="btn btn-sm btn-outline" style="color:#dc2626;" onclick="deleteExpenseConfirm(${e.id})" title="حذف">حذف</button>
                 ` : '-'}
             </td>
         </tr>

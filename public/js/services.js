@@ -53,7 +53,7 @@ function renderCatalogTable() {
                         <input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleServiceStatus(${s.id})">
                         <span class="toggle-slider"></span>
                     </label>
-                    <button class="btn btn-sm btn-outline" onclick="openEditServiceModal(${s.id})" title="تعديل السعر والبيانات">✏️ تعديل</button>
+                    <button class="btn btn-sm btn-outline" onclick="openEditServiceModal(${s.id})" title="تعديل السعر والبيانات">تعديل تعديل</button>
                 </div>` : '<span style="font-size:12px;color:#94a3b8;">عرض فقط</span>'}
             </td>
         </tr>
@@ -73,7 +73,7 @@ async function toggleServiceStatus(serviceId) {
 }
 
 function openAddServiceModal() {
-    document.getElementById('service-modal-title').innerText = '➕ إضافة خدمة / قطعة ملابس جديدة';
+    document.getElementById('service-modal-title').innerText = 'إضافة خدمة / قطعة ملابس جديدة';
     editingServiceId = null;
     document.getElementById('svc-name').value = '';
     document.getElementById('svc-category').value = 'رجالي';
@@ -89,7 +89,7 @@ function openEditServiceModal(serviceId) {
     if (!service) return;
 
     editingServiceId = serviceId;
-    document.getElementById('service-modal-title').innerText = '✏️ تعديل بيانات وسعر الخدمة';
+    document.getElementById('service-modal-title').innerText = 'تعديل تعديل بيانات وسعر الخدمة';
     document.getElementById('svc-name').value = service.name;
     document.getElementById('svc-category').value = service.category;
     document.getElementById('svc-type').value = service.service_type;

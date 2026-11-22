@@ -41,13 +41,13 @@ function renderKanbanColumn(statusKey, orders) {
 
         let nextActionBtn = '';
         if (statusKey === 'received') {
-            nextActionBtn = `<button class="btn btn-sm btn-outline" style="color:#7c3aed;border-color:#7c3aed;" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'washing')">غسيل 🧼 ⬅️</button>`;
+            nextActionBtn = `<button class="btn btn-sm btn-outline" style="color:#7c3aed;border-color:#7c3aed;" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'washing')">غسيل </button>`;
         } else if (statusKey === 'washing') {
-            nextActionBtn = `<button class="btn btn-sm btn-outline" style="color:#d97706;border-color:#d97706;" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'ironing')">كي 👔 ⬅️</button>`;
+            nextActionBtn = `<button class="btn btn-sm btn-outline" style="color:#d97706;border-color:#d97706;" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'ironing')">كي </button>`;
         } else if (statusKey === 'ironing') {
-            nextActionBtn = `<button class="btn btn-sm btn-success" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'ready')">جاهز ✨ ⬅️</button>`;
+            nextActionBtn = `<button class="btn btn-sm btn-success" onclick="event.stopPropagation(); advanceOrderStatus(${order.id}, 'ready')">جاهز </button>`;
         } else if (statusKey === 'ready') {
-            nextActionBtn = `<button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); goToPickupDesk('${order.order_number}')">تسليم 🤝</button>`;
+            nextActionBtn = `<button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); goToPickupDesk('${order.order_number}')">تسليم </button>`;
         }
 
         return `
@@ -60,14 +60,14 @@ function renderKanbanColumn(statusKey, orders) {
                 </div>
 
                 <div>
-                    <div class="card-customer">👤 ${escapeHtml(order.customer_name)}</div>
-                    <div class="card-phone">📞 ${escapeHtml(order.customer_phone)}</div>
+                    <div class="card-customer">${escapeHtml(order.customer_name)}</div>
+                    <div class="card-phone">هاتف: ${escapeHtml(order.customer_phone)}</div>
                 </div>
 
                 <div class="card-meta-row">
                     <span>${order.total_items} قطعة | <strong>${parseFloat(order.total_amount).toFixed(2)} ${currency}</strong></span>
                     <span style="${isOverdue ? 'color:#dc2626;font-weight:bold;' : ''}">
-                        ${isOverdue ? '⚠️ متأخر! ' : '🕒 '} ${dateStr}
+                        ${isOverdue ? 'تنبيه: متأخر! ' : ''} ${dateStr}
                     </span>
                 </div>
 
@@ -77,7 +77,7 @@ function renderKanbanColumn(statusKey, orders) {
                 </div>` : ''}
 
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                    <button class="btn btn-sm btn-outline" onclick="event.stopPropagation(); openReceiptModal(${order.id})" title="طباعة الفاتورة">🖨️</button>
+                    <button class="btn btn-sm btn-outline" onclick="event.stopPropagation(); openReceiptModal(${order.id})" title="طباعة الفاتورة"></button>
                     ${nextActionBtn}
                 </div>
             </div>

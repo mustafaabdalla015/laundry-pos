@@ -61,7 +61,7 @@ function renderReceiptHTML() {
     let itemsRows = '';
     (order.items || []).forEach((item, idx) => {
         const conditionNoteHtml = item.condition_notes 
-            ? `<span class="receipt-item-condition">⚠️ ملاحظة: ${escapeHtml(item.condition_notes)}</span>` 
+            ? `<span class="receipt-item-condition">ملاحظة: ${escapeHtml(item.condition_notes)}</span>` 
             : '';
 
         itemsRows += `
@@ -80,8 +80,8 @@ function renderReceiptHTML() {
 
     // Payment status badge
     let paymentBadgeText = 'غير مدفوع (عند الاستلام)';
-    if (order.payment_status === 'paid') paymentBadgeText = '✅ مدفوع بالكامل';
-    else if (order.payment_status === 'partial') paymentBadgeText = '⏳ مدفوع جزئياً (عربون)';
+    if (order.payment_status === 'paid') paymentBadgeText = 'مدفوع بالكامل';
+    else if (order.payment_status === 'partial') paymentBadgeText = 'مدفوع جزئياً (عربون)';
 
     // Workflow status label
     const statusLabels = {
@@ -98,10 +98,10 @@ function renderReceiptHTML() {
         <div class="receipt-paper ${is58mm ? 'paper-58mm' : 'paper-80mm'}">
             <!-- Header -->
             <div class="receipt-header">
-                <div class="receipt-logo">🧺</div>
+                
                 <div class="receipt-shop-name">${escapeHtml(shop.shop_name || 'مغسلة ملابس')}</div>
-                <div class="receipt-shop-info">📞 ${escapeHtml(shop.phone || '')}</div>
-                <div class="receipt-shop-info">📍 ${escapeHtml(shop.address || '')}</div>
+                <div class="receipt-shop-info">الهاتف: ${escapeHtml(shop.phone || '')}</div>
+                <div class="receipt-shop-info">العنوان: ${escapeHtml(shop.address || '')}</div>
                 ${shop.tax_number ? `<div class="receipt-shop-info">الرقم الضريبي: ${escapeHtml(shop.tax_number)}</div>` : ''}
             </div>
 

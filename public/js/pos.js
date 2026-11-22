@@ -45,7 +45,7 @@ function renderCategoryTabs() {
     const container = document.getElementById('pos-category-tabs');
     if (!container) return;
 
-    let html = `<button class="cat-btn ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectPosCategory('all')">🏷️ جميع الخدمات (${posServices.length})</button>`;
+    let html = `<button class="cat-btn ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectPosCategory('all')">جميع الخدمات (${posServices.length})</button>`;
     
     posCategories.forEach(cat => {
         const count = posServices.filter(s => s.category === cat).length;
@@ -191,9 +191,8 @@ function renderCart() {
     if (cartItems.length === 0) {
         container.innerHTML = `
             <div class="cart-empty-message">
-                <div style="font-size: 36px; margin-bottom: 8px;">🧺</div>
-                <div>سلة الطلب فارغة</div>
-                <div style="font-size: 12px; margin-top: 4px;">انقر على الملابس والخدمات لإضافتها للطلب</div>
+                <div style="font-size: 16px; font-weight: bold; margin-bottom: 6px;">سلة الطلب فارغة</div>
+                <div style="font-size: 12px; color: #64748b;">انقر على الملابس والخدمات لإضافتها للطلب</div>
             </div>
         `;
         updateCartTotals(0, 0, 0, 0);
@@ -207,7 +206,7 @@ function renderCart() {
                     <div class="cart-item-name">${escapeHtml(item.item_name)}</div>
                     <div class="cart-item-type">${escapeHtml(item.service_type)}</div>
                 </div>
-                <button type="button" class="btn btn-sm btn-outline" style="color:#dc2626;padding:2px 6px;" onclick="removeItemFromCart(${item.temp_id})" title="حذف">🗑️</button>
+                <button type="button" class="btn btn-sm btn-outline" style="color:#dc2626;padding:2px 8px;font-size:11px;" onclick="removeItemFromCart(${item.temp_id})" title="حذف">حذف</button>
             </div>
 
             <div class="cart-item-controls">
@@ -230,12 +229,12 @@ function renderCart() {
             <!-- Condition notes in Arabic -->
             <div class="item-condition-wrapper">
                 <div class="quick-condition-tags">
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'بقعة حبر / دهن')">🏷️ بقعة حبر/دهن</span>
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'زر مقطوع')">🏷️ زر مقطوع</span>
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'تمزق خفيف')">🏷️ تمزق خفيف</span>
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'نشا خفيف')">🏷️ نشا خفيف</span>
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'كي بخار فقط')">🏷️ كي بخار</span>
-                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'مستعجل')">⚡ مستعجل</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'بقعة حبر / دهن')">بقعة حبر/دهن</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'زر مقطوع')">زر مقطوع</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'تمزق خفيف')">تمزق خفيف</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'نشا خفيف')">نشا خفيف</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'كي بخار فقط')">كي بخار</span>
+                    <span class="cond-tag" onclick="appendConditionTag(${item.temp_id}, 'مستعجل')">مستعجل</span>
                 </div>
                 <input type="text" class="cart-item-notes-input" placeholder="ملاحظات حالة القطعة (مثل: بقعة على الصدر، زر الياقة...)" 
                        value="${escapeHtml(item.condition_notes)}" 
@@ -347,7 +346,7 @@ function initCustomerSearch() {
                         <div style="padding:10px 14px; color:#64748b; font-size:12.5px;">
                             لا يوجد عميل مطابق. 
                             <a href="javascript:void(0)" onclick="openNewCustomerModal('${escapeHtml(q)}')" style="color:var(--primary);font-weight:bold;">
-                                ➕ إضافة عميل جديد
+                                إضافة عميل جديد
                             </a>
                         </div>
                     `;
@@ -355,7 +354,7 @@ function initCustomerSearch() {
                     resultsBox.innerHTML = customers.map(c => `
                         <div class="customer-result-item" style="padding:8px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;" onclick="selectCustomerById(${c.id})">
                             <div style="font-weight:700;">${escapeHtml(c.name)}</div>
-                            <div style="font-size:12px;color:#64748b;">📞 ${escapeHtml(c.phone)} ${c.total_unpaid_balance > 0 ? `<span style="color:#dc2626;font-weight:bold;">(عليه متبقي: ${c.total_unpaid_balance})</span>` : ''}</div>
+                            <div style="font-size:12px;color:#64748b;">هاتف: ${escapeHtml(c.phone)} ${c.total_unpaid_balance > 0 ? `<span style="color:#dc2626;font-weight:bold;">(عليه متبقي: ${c.total_unpaid_balance})</span>` : ''}</div>
                         </div>
                     `).join('');
                 }
@@ -403,11 +402,11 @@ function renderSelectedCustomer() {
         card.style.display = 'flex';
         card.innerHTML = `
             <div>
-                <div style="font-weight:800; font-size:14.5px;">👤 ${escapeHtml(selectedCustomer.name)}</div>
-                <div style="font-size:12px; color:#475569;">📞 ${escapeHtml(selectedCustomer.phone)} ${selectedCustomer.address ? `| 📍 ${escapeHtml(selectedCustomer.address)}` : ''}</div>
-                ${selectedCustomer.notes ? `<div style="font-size:11px;color:#b45309;">⚠️ ${escapeHtml(selectedCustomer.notes)}</div>` : ''}
+                <div style="font-weight:800; font-size:14.5px;">${escapeHtml(selectedCustomer.name)}</div>
+                <div style="font-size:12px; color:#475569;">هاتف: ${escapeHtml(selectedCustomer.phone)} ${selectedCustomer.address ? `| العنوان: ${escapeHtml(selectedCustomer.address)}` : ''}</div>
+                ${selectedCustomer.notes ? `<div style="font-size:11px;color:#b45309;">ملاحظة: ${escapeHtml(selectedCustomer.notes)}</div>` : ''}
             </div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="clearSelectedCustomer()">تغيير ✕</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearSelectedCustomer()">تغيير</button>
         `;
     }
 }

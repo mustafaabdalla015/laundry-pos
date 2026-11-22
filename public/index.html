@@ -12,7 +12,7 @@
         <!-- Top App Header -->
         <header class="app-header">
             <div class="brand-wrapper">
-                <div class="brand-logo-icon">🧺</div>
+                <div class="brand-logo-icon" style="font-weight:900;font-size:20px;">م</div>
                 <div>
                     <h1 class="brand-title" id="header-shop-name">مغسلة النقاء والأناقة الحديثة</h1>
                     <div class="brand-subtitle">نظام إدارة العمليات ونقاط البيع السحابي</div>
@@ -21,12 +21,11 @@
 
             <div class="header-actions">
                 <div class="user-badge" id="header-user-badge">
-                    <span>👤</span>
                     <span id="header-user-name" style="font-weight:700;">المستخدم</span>
                     <span id="header-user-role" class="user-role-tag">كاشير</span>
                 </div>
                 <button type="button" class="btn btn-sm btn-outline" onclick="executeLogout()" title="تسجيل الخروج">
-                    🚪 خروج
+                    خروج
                 </button>
             </div>
         </header>
@@ -34,32 +33,32 @@
         <!-- Main Navigation Bar -->
         <nav class="main-nav">
             <div class="nav-item active" data-tab="pos" onclick="switchTab('pos')">
-                <span>🧺</span> استلام طلب جديد (POS)
+                <span></span> استلام طلب جديد (POS)
             </div>
             <div class="nav-item" data-tab="workflow" onclick="switchTab('workflow')">
-                <span>🔄</span> مراحل العمل (التشغيل)
+                <span></span> مراحل العمل (التشغيل)
             </div>
             <div class="nav-item" data-tab="pickup" onclick="switchTab('pickup')">
-                <span>🤝</span> تسليم الطلبات والتحصيل
+                <span></span> تسليم الطلبات والتحصيل
             </div>
             <div class="nav-item" data-tab="orders" onclick="switchTab('orders')">
-                <span>📋</span> سجل الطلبات
+                <span></span> سجل الطلبات
             </div>
             <div class="nav-item" data-tab="customers" onclick="switchTab('customers')">
-                <span>👥</span> العملاء
+                <span></span> العملاء
             </div>
             <div class="nav-item admin-only" data-tab="services" onclick="switchTab('services')">
-                <span>👔</span> دليل الخدمات والأسعار
+                <span></span> دليل الخدمات والأسعار
             </div>
             <div class="nav-item" data-tab="expenses" onclick="switchTab('expenses')">
-                <span>💸</span> المصروفات التشغيلية
+                <span></span> المصروفات التشغيلية
             </div>
             <div class="nav-item" data-tab="reports" onclick="switchTab('reports')">
-                <span>📊</span> التقارير والأرباح
+                <span></span> التقارير والأرباح
                 <span id="nav-overdue-badge" class="badge" style="display:none;">0</span>
             </div>
             <div class="nav-item admin-only" data-tab="settings" onclick="switchTab('settings')">
-                <span>⚙️</span> إعدادات المغسلة والطباعة
+                <span></span> إعدادات المغسلة والطباعة
             </div>
         </nav>
 
@@ -75,7 +74,7 @@
                     <div class="pos-services-panel">
                         <div class="page-header" style="margin-bottom:12px;">
                             <div>
-                                <h2 class="page-title">🏷️ دليل الملابس والخدمات المتاحة</h2>
+                                <h2 class="page-title">دليل الملابس والخدمات المتاحة</h2>
                                 <div class="page-subtitle">اختر القطع والخدمات لإضافتها فورياً لسلة الطلب</div>
                             </div>
                         </div>
@@ -94,16 +93,16 @@
                     <!-- Left: Current Order Bill & Checkout Drawer -->
                     <div class="pos-cart-panel">
                         <div class="cart-header">
-                            <h3 style="font-size:16px; font-weight:800;">🛒 تفاصيل الطلب الحالي</h3>
-                            <button type="button" class="btn btn-sm btn-outline" onclick="cartItems=[];renderCart();" title="تفريغ السلة">مسح 🗑️</button>
+                            <h3 style="font-size:16px; font-weight:800;">تفاصيل الطلب الحالي</h3>
+                            <button type="button" class="btn btn-sm btn-outline" onclick="cartItems=[];renderCart();" title="تفريغ السلة">مسح </button>
                         </div>
 
                         <!-- Customer Selector -->
                         <div class="cart-customer-box">
                             <div id="pos-customer-placeholder">
                                 <div style="display:flex;gap:6px;position:relative;">
-                                    <input type="text" id="pos-customer-search" class="form-control" placeholder="🔍 ابحث بالاسم أو رقم الجوال..." autocomplete="off">
-                                    <button type="button" class="btn btn-primary" onclick="openNewCustomerModal()" title="إضافة عميل جديد">➕ عميل</button>
+                                    <input type="text" id="pos-customer-search" class="form-control" placeholder="ابحث بالاسم أو رقم الجوال..." autocomplete="off">
+                                    <button type="button" class="btn btn-primary" onclick="openNewCustomerModal()" title="إضافة عميل جديد">عميل</button>
                                 </div>
                                 <div id="pos-customer-results" style="display:none;position:absolute;z-index:30;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;width:380px;box-shadow:var(--shadow-lg);margin-top:4px;">
                                     <!-- Results injected -->
@@ -166,13 +165,13 @@
                                 <label class="form-label" style="margin-bottom:4px;">حالة السداد:</label>
                                 <div class="payment-state-selector">
                                     <button type="button" class="pay-state-btn active unpaid" data-state="unpaid" onclick="setPaymentState('unpaid')">
-                                        ❌ عند الاستلام
+                                        عند الاستلام
                                     </button>
                                     <button type="button" class="pay-state-btn partial" data-state="partial" onclick="setPaymentState('partial')">
-                                        ⏳ عربون جزئي
+                                        عربون جزئي
                                     </button>
                                     <button type="button" class="pay-state-btn paid" data-state="paid" onclick="setPaymentState('paid')">
-                                        ✅ دفع كامل
+                                        دفع كامل
                                     </button>
                                 </div>
                             </div>
@@ -208,10 +207,10 @@
                             <!-- Action Buttons -->
                             <div style="display:flex;flex-direction:column;gap:8px;">
                                 <button type="button" class="btn btn-primary btn-lg btn-block" onclick="submitOrder(true)">
-                                    🖨️ حفظ وطباعة الفاتورة الحرارية
+                                    حفظ وطباعة الفاتورة الحرارية
                                 </button>
                                 <button type="button" class="btn btn-outline btn-block" onclick="submitOrder(false)">
-                                    💾 حفظ الطلب فقط دون طباعة
+                                    حفظ الطلب فقط دون طباعة
                                 </button>
                             </div>
                         </div>
@@ -225,11 +224,11 @@
             <section id="view-workflow" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">🔄 متابعة مراحل تشغيل الملابس (Workflow)</h2>
+                        <h2 class="page-title">متابعة مراحل تشغيل الملابس (Workflow)</h2>
                         <div class="page-subtitle">تتبع الطلبات خطوة بخطوة من الاستلام حتى تسليمها للعميل</div>
                     </div>
                     <div style="display:flex;gap:10px;">
-                        <button class="btn btn-outline" onclick="loadWorkflowBoard()">🔄 تحديث اللوحة</button>
+                        <button class="btn btn-outline" onclick="loadWorkflowBoard()">تحديث اللوحة</button>
                     </div>
                 </div>
 
@@ -237,7 +236,7 @@
                     <!-- Column 1: Received -->
                     <div class="kanban-col">
                         <div class="kanban-col-header col-received">
-                            <span>📥 مستلم وقيد الانتظار</span>
+                            <span>مستلم وقيد الانتظار</span>
                             <span class="badge" id="kanban-count-received">0</span>
                         </div>
                         <div class="kanban-cards-wrapper" id="kanban-cards-received">
@@ -248,7 +247,7 @@
                     <!-- Column 2: Washing -->
                     <div class="kanban-col">
                         <div class="kanban-col-header col-washing">
-                            <span>🧼 قيد الغسيل والتعقيم</span>
+                            <span>قيد الغسيل والتعقيم</span>
                             <span class="badge" id="kanban-count-washing">0</span>
                         </div>
                         <div class="kanban-cards-wrapper" id="kanban-cards-washing">
@@ -259,7 +258,7 @@
                     <!-- Column 3: Ironing -->
                     <div class="kanban-col">
                         <div class="kanban-col-header col-ironing">
-                            <span>👔 قيد الكي والتجهيز</span>
+                            <span>قيد الكي والتجهيز</span>
                             <span class="badge" id="kanban-count-ironing">0</span>
                         </div>
                         <div class="kanban-cards-wrapper" id="kanban-cards-ironing">
@@ -270,7 +269,7 @@
                     <!-- Column 4: Ready -->
                     <div class="kanban-col">
                         <div class="kanban-col-header col-ready">
-                            <span>✨ جاهز للاستلام</span>
+                            <span>جاهز للاستلام</span>
                             <span class="badge" id="kanban-count-ready">0</span>
                         </div>
                         <div class="kanban-cards-wrapper" id="kanban-cards-ready">
@@ -286,7 +285,7 @@
             <section id="view-pickup" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">🤝 تسليم الملابس وتحصيل المتبقي</h2>
+                        <h2 class="page-title">تسليم الملابس وتحصيل المتبقي</h2>
                         <div class="page-subtitle">ابحث عن الطلب برقم الفاتورة أو امسح الباركود / QR كود أو برقم هاتف العميل</div>
                     </div>
                 </div>
@@ -294,9 +293,9 @@
                 <!-- Scanner & Search Box -->
                 <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow-sm);">
                     <div style="display:flex;gap:12px;max-width:700px;margin:0 auto;">
-                        <input type="text" id="pickup-search-input" class="form-control" style="font-size:16px;padding:12px 16px;" placeholder="📷 امسح الباركود بجهاز المسح، أو اكتب رقم الطلب أو جوال العميل..." autocomplete="off">
+                        <input type="text" id="pickup-search-input" class="form-control" style="font-size:16px;padding:12px 16px;" placeholder="امسح الباركود بجهاز المسح، أو اكتب رقم الطلب أو جوال العميل..." autocomplete="off">
                         <button type="button" class="btn btn-primary btn-lg" onclick="searchPickupOrders()">
-                            🔍 بحث واستدعاء
+                            بحث واستدعاء
                         </button>
                     </div>
                 </div>
@@ -318,11 +317,11 @@
             <section id="view-orders" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">📋 سجل الطلبات والفواتير</h2>
+                        <h2 class="page-title">سجل الطلبات والفواتير</h2>
                         <div class="page-subtitle">البحث والفلترة في جميع الطلبات الحالية والسابقة</div>
                     </div>
                     <div>
-                        <button class="btn btn-primary" onclick="switchTab('pos')">➕ طلب جديد</button>
+                        <button class="btn btn-primary" onclick="switchTab('pos')">طلب جديد</button>
                     </div>
                 </div>
 
@@ -346,7 +345,7 @@
                                 <option value="unpaid">غير مدفوع (عند الاستلام)</option>
                             </select>
                         </div>
-                        <button class="btn btn-outline" onclick="loadOrdersArchive()">🔄 تحديث</button>
+                        <button class="btn btn-outline" onclick="loadOrdersArchive()">تحديث</button>
                     </div>
 
                     <div class="table-responsive">
@@ -377,18 +376,18 @@
             <section id="view-customers" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">👥 سجل العملاء والديون</h2>
+                        <h2 class="page-title">سجل العملاء والديون</h2>
                         <div class="page-subtitle">إدارة بيانات العملاء، سجل طلباتهم، والمبالغ المتبقية في ذمتهم</div>
                     </div>
                     <div>
-                        <button class="btn btn-primary" onclick="openNewCustomerModal()">➕ إضافة عميل جديد</button>
+                        <button class="btn btn-primary" onclick="openNewCustomerModal()">إضافة عميل جديد</button>
                     </div>
                 </div>
 
                 <div class="table-card">
                     <div class="table-header-bar">
                         <input type="text" id="customers-search-input" class="form-control" placeholder="ابحث باسم العميل أو رقم الجوال..." style="width:300px;" oninput="loadCustomersList()">
-                        <button class="btn btn-outline" onclick="loadCustomersList()">🔄 تحديث</button>
+                        <button class="btn btn-outline" onclick="loadCustomersList()">تحديث</button>
                     </div>
 
                     <div class="table-responsive">
@@ -418,11 +417,11 @@
             <section id="view-services" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">👔 دليل الخدمات والأسعار (كتالوج الملابس)</h2>
+                        <h2 class="page-title">دليل الخدمات والأسعار (كتالوج الملابس)</h2>
                         <div class="page-subtitle">إضافة وتعديل قطع الملابس والخدمات والأسعار وتعطيلها مع الحفاظ على سجل الطلبات السابقة</div>
                     </div>
                     <div>
-                        <button class="btn btn-primary" onclick="openAddServiceModal()">➕ إضافة خدمة جديدة</button>
+                        <button class="btn btn-primary" onclick="openAddServiceModal()">إضافة خدمة جديدة</button>
                     </div>
                 </div>
 
@@ -439,7 +438,7 @@
                                 <option value="أخرى">أخرى</option>
                             </select>
                         </div>
-                        <button class="btn btn-outline" onclick="loadServicesCatalog()">🔄 تحديث</button>
+                        <button class="btn btn-outline" onclick="loadServicesCatalog()">تحديث</button>
                     </div>
 
                     <div class="table-responsive">
@@ -468,18 +467,18 @@
             <section id="view-expenses" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">💸 المصروفات التشغيلية للمغسلة</h2>
+                        <h2 class="page-title">المصروفات التشغيلية للمغسلة</h2>
                         <div class="page-subtitle">تسجيل فواتير المنظفات، التغليف، الكهرباء، المياه، الصيانة والأجور</div>
                     </div>
                     <div>
-                        <button class="btn btn-primary" onclick="openAddExpenseModal()">➕ تسجيل سند مصروف</button>
+                        <button class="btn btn-primary" onclick="openAddExpenseModal()">تسجيل سند مصروف</button>
                     </div>
                 </div>
 
                 <!-- Total Banner -->
                 <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-sm);">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <span style="font-size:32px;">💰</span>
+                        <span style="font-size:32px;"></span>
                         <div>
                             <div style="font-size:13px;color:#64748b;font-weight:700;">إجمالي المصروفات للفترة المحددة:</div>
                             <div id="expense-total-banner" style="font-size:24px;font-weight:900;color:#dc2626;">0.00 ر.س</div>
@@ -504,7 +503,7 @@
                             <option value="إيجار ومصاريف تشغيل">إيجار ومصاريف تشغيل</option>
                             <option value="نثريات ومصروفات أخرى">نثريات ومصروفات أخرى</option>
                         </select>
-                        <button class="btn btn-outline" onclick="loadExpensesList()">🔄 تحديث</button>
+                        <button class="btn btn-outline" onclick="loadExpensesList()">تحديث</button>
                     </div>
 
                     <div class="table-responsive">
@@ -534,11 +533,11 @@
             <section id="view-reports" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">📊 التقارير المالية ومؤشرات الأداء</h2>
+                        <h2 class="page-title">التقارير المالية ومؤشرات الأداء</h2>
                         <div class="page-subtitle">المبيعات، التحصيلات النقدية، المصروفات، صافي الأرباح، والطلبات المتأخرة</div>
                     </div>
                     <div>
-                        <button class="btn btn-outline" onclick="printFinancialReport()">🖨️ طباعة التقرير</button>
+                        <button class="btn btn-outline" onclick="printFinancialReport()">طباعة التقرير</button>
                     </div>
                 </div>
 
@@ -550,7 +549,7 @@
                             <div class="kpi-val" id="dash-today-sales">0.00 ر.س</div>
                             <div class="kpi-sub" id="dash-today-orders-count">0 طلب اليوم</div>
                         </div>
-                        <div class="kpi-icon kpi-blue">📈</div>
+                        <div class="kpi-icon kpi-blue"></div>
                     </div>
 
                     <div class="kpi-card">
@@ -559,7 +558,7 @@
                             <div class="kpi-val" id="dash-today-collected" style="color:#16a34a;">0.00 ر.س</div>
                             <div class="kpi-sub">شامل العربون وتحصيلات التسليم</div>
                         </div>
-                        <div class="kpi-icon kpi-green">💵</div>
+                        <div class="kpi-icon kpi-green"></div>
                     </div>
 
                     <div class="kpi-card">
@@ -568,7 +567,7 @@
                             <div class="kpi-val" id="dash-today-expenses" style="color:#dc2626;">0.00 ر.س</div>
                             <div class="kpi-sub">تشغيل ومشتريات</div>
                         </div>
-                        <div class="kpi-icon kpi-red">📉</div>
+                        <div class="kpi-icon kpi-red"></div>
                     </div>
 
                     <div class="kpi-card">
@@ -577,7 +576,7 @@
                             <div class="kpi-val" id="dash-today-profit">0.00 ر.س</div>
                             <div class="kpi-sub">المحصل - المصروفات</div>
                         </div>
-                        <div class="kpi-icon kpi-purple">💰</div>
+                        <div class="kpi-icon kpi-purple"></div>
                     </div>
 
                     <div class="kpi-card">
@@ -586,7 +585,7 @@
                             <div class="kpi-val" id="dash-total-receivables" style="color:#d97706;">0.00 ر.س</div>
                             <div class="kpi-sub" id="dash-unpaid-orders-count">0 طلب غير مدفوع</div>
                         </div>
-                        <div class="kpi-icon kpi-amber">⏳</div>
+                        <div class="kpi-icon kpi-amber"></div>
                     </div>
 
                     <div class="kpi-card">
@@ -595,7 +594,7 @@
                             <div class="kpi-val" id="dash-overdue-count" style="color:#dc2626;">0 طلب</div>
                             <div class="kpi-sub">تجاوزت الموعد المحدد</div>
                         </div>
-                        <div class="kpi-icon kpi-red">⚠️</div>
+                        <div class="kpi-icon kpi-red"></div>
                     </div>
                 </div>
 
@@ -626,7 +625,7 @@
                     <!-- Revenue Card -->
                     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:var(--shadow-sm);">
                         <h3 style="font-size:16px;font-weight:800;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;color:#0f172a;">
-                            💵 ملخص المبيعات والتحصيلات للفترة
+                            ملخص المبيعات والتحصيلات للفترة
                         </h3>
                         <div style="display:flex;flex-direction:column;gap:10px;">
                             <div style="display:flex;justify-content:space-between;font-size:14px;">
@@ -668,7 +667,7 @@
                     <!-- Expenses & Profit Card -->
                     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:var(--shadow-sm);">
                         <h3 style="font-size:16px;font-weight:800;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;color:#0f172a;">
-                            📉 المصروفات وصافي الأرباح للفترة
+                            المصروفات وصافي الأرباح للفترة
                         </h3>
                         <div>
                             <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px;">
@@ -698,7 +697,7 @@
                 <!-- Daily Performance Trend Table -->
                 <div class="table-card">
                     <div class="table-header-bar">
-                        <h4 style="font-size:15px;font-weight:800;">📅 التقرير اليومي المفصل</h4>
+                        <h4 style="font-size:15px;font-weight:800;">التقرير اليومي المفصل</h4>
                     </div>
                     <div class="table-responsive">
                         <table class="data-table">
@@ -725,7 +724,7 @@
             <section id="view-settings" class="view-section">
                 <div class="page-header">
                     <div>
-                        <h2 class="page-title">⚙️ إعدادات المغسلة والفواتير الحرارية</h2>
+                        <h2 class="page-title">إعدادات المغسلة والفواتير الحرارية</h2>
                         <div class="page-subtitle">تعديل بيانات المغسلة، العملة، الضريبة، تذييل الفاتورة، ومقاس ورق الطابعة الحرارية مباشرة</div>
                     </div>
                 </div>
@@ -734,7 +733,7 @@
                     <!-- Shop Settings Form -->
                     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;box-shadow:var(--shadow-sm);">
                         <h3 style="font-size:16px;font-weight:800;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:18px;">
-                            🧺 بيانات المغسلة والفاتورة
+                             بيانات المغسلة والفاتورة
                         </h3>
 
                         <div class="form-group">
@@ -783,7 +782,7 @@
                         </div>
 
                         <button type="button" class="btn btn-primary btn-block" onclick="saveShopSettingsForm()">
-                            💾 حفظ وتحديث إعدادات المغسلة
+                            حفظ وتحديث إعدادات المغسلة
                         </button>
                     </div>
 
@@ -791,9 +790,9 @@
                     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;box-shadow:var(--shadow-sm);">
                         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:18px;">
                             <h3 style="font-size:16px;font-weight:800;">
-                                👥 حسابات الموظفين والكاشير
+                                حسابات الموظفين والكاشير
                             </h3>
-                            <button type="button" class="btn btn-sm btn-primary" onclick="openAddStaffModal()">➕ موظف جديد</button>
+                            <button type="button" class="btn btn-sm btn-primary" onclick="openAddStaffModal()">موظف جديد</button>
                         </div>
 
                         <div class="table-responsive">
@@ -827,8 +826,8 @@
     <div id="receipt-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm" style="max-width:440px;">
             <div class="modal-header">
-                <h3 class="modal-title">🖨️ معاينة وطباعة الفاتورة الحرارية</h3>
-                <button type="button" class="modal-close-btn" onclick="closeReceiptModal()">✕</button>
+                <h3 class="modal-title">معاينة وطباعة الفاتورة الحرارية</h3>
+                <button type="button" class="modal-close-btn" onclick="closeReceiptModal()"></button>
             </div>
             <div class="receipt-controls">
                 <span style="font-size:12px;font-weight:700;">مقاس الورق:</span>
@@ -840,7 +839,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeReceiptModal()">إغلاق</button>
-                <button type="button" class="btn btn-primary" onclick="printReceipt()">🖨️ طباعة الآن (Print)</button>
+                <button type="button" class="btn btn-primary" onclick="printReceipt()">طباعة الآن (Print)</button>
             </div>
         </div>
     </div>
@@ -849,8 +848,8 @@
     <div id="order-details-modal" class="modal-backdrop">
         <div class="modal-dialog modal-lg">
             <div class="modal-header">
-                <h3 class="modal-title">📄 تفاصيل الطلب الكاملة وسجل العمليات</h3>
-                <button type="button" class="modal-close-btn" onclick="closeOrderDetailsModal()">✕</button>
+                <h3 class="modal-title">تفاصيل الطلب الكاملة وسجل العمليات</h3>
+                <button type="button" class="modal-close-btn" onclick="closeOrderDetailsModal()"></button>
             </div>
             <div class="modal-body" id="order-details-content">
                 <!-- Order Details Injected -->
@@ -865,8 +864,8 @@
     <div id="new-customer-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm">
             <div class="modal-header">
-                <h3 class="modal-title">👤 إضافة عميل جديد</h3>
-                <button type="button" class="modal-close-btn" onclick="closeNewCustomerModal()">✕</button>
+                <h3 class="modal-title"> إضافة عميل جديد</h3>
+                <button type="button" class="modal-close-btn" onclick="closeNewCustomerModal()"></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -897,8 +896,8 @@
     <div id="edit-customer-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm">
             <div class="modal-header">
-                <h3 class="modal-title">✏️ تعديل بيانات العميل</h3>
-                <button type="button" class="modal-close-btn" onclick="closeEditCustomerModal()">✕</button>
+                <h3 class="modal-title">تعديل بيانات العميل</h3>
+                <button type="button" class="modal-close-btn" onclick="closeEditCustomerModal()"></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -929,8 +928,8 @@
     <div id="service-edit-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm">
             <div class="modal-header">
-                <h3 class="modal-title" id="service-modal-title">➕ خدمة جديدة</h3>
-                <button type="button" class="modal-close-btn" onclick="closeServiceEditModal()">✕</button>
+                <h3 class="modal-title" id="service-modal-title">خدمة جديدة</h3>
+                <button type="button" class="modal-close-btn" onclick="closeServiceEditModal()"></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -977,8 +976,8 @@
     <div id="add-expense-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm">
             <div class="modal-header">
-                <h3 class="modal-title">💸 تسجيل سند مصروف تشغيلي</h3>
-                <button type="button" class="modal-close-btn" onclick="closeAddExpenseModal()">✕</button>
+                <h3 class="modal-title">تسجيل سند مصروف تشغيلي</h3>
+                <button type="button" class="modal-close-btn" onclick="closeAddExpenseModal()"></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -1021,8 +1020,8 @@
     <div id="add-staff-modal" class="modal-backdrop">
         <div class="modal-dialog modal-sm">
             <div class="modal-header">
-                <h3 class="modal-title">👤 إنشاء حساب موظف جديد</h3>
-                <button type="button" class="modal-close-btn" onclick="closeAddStaffModal()">✕</button>
+                <h3 class="modal-title"> إنشاء حساب موظف جديد</h3>
+                <button type="button" class="modal-close-btn" onclick="closeAddStaffModal()"></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
@@ -1057,7 +1056,7 @@
         <div class="modal-dialog modal-sm" style="max-width:380px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);">
             <div class="modal-header" style="justify-content:center;background:#ffffff;border-bottom:none;padding-top:24px;">
                 <div style="text-align:center;">
-                    <div style="font-size:38px;margin-bottom:6px;">🧺</div>
+                    <div style="font-size:38px;margin-bottom:6px;"></div>
                     <h3 style="font-size:18px;font-weight:900;color:#0f172a;">تسجيل الدخول للنظام</h3>
                     <div style="font-size:12px;color:#64748b;">نظام إدارة المغاسل ونقاط البيع السحابي</div>
                 </div>
@@ -1075,12 +1074,12 @@
                 </div>
 
                 <div style="background:#f1f5f9;border-radius:6px;padding:8px 12px;font-size:11.5px;color:#475569;margin-bottom:14px;">
-                    <div>💡 <strong>حساب المدير:</strong> <code>admin</code> / <code>admin123</code></div>
-                    <div>💡 <strong>حساب الكاشير:</strong> <code>cashier</code> / <code>cashier123</code></div>
+                    <div><strong>حساب المدير:</strong> <code>admin</code> / <code>admin123</code></div>
+                    <div><strong>حساب الكاشير:</strong> <code>cashier</code> / <code>cashier123</code></div>
                 </div>
 
                 <button type="button" class="btn btn-primary btn-block btn-lg" onclick="submitLogin()">
-                    دخول إلى النظام 🚀
+                    دخول إلى النظام 
                 </button>
             </div>
         </div>
