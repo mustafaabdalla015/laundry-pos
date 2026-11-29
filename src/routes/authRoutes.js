@@ -11,5 +11,6 @@ router.get('/me', requireAuth, authController.getMe);
 router.get('/staff', requireAuth, requireAdmin, authController.listStaff);
 router.post('/staff', requireAuth, requireAdmin, authController.createStaff);
 router.patch('/staff/:id/toggle', requireAuth, requireAdmin, authController.toggleStaffStatus);
+router.delete('/staff/:id', requireAuth, requireAdmin, authController.deleteStaff);
 
 module.exports = router;

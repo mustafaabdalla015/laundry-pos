@@ -113,12 +113,26 @@ async function loadStaffList() {
                         <button class="btn btn-sm btn-outline" onclick="toggleStaffStatus(${u.id})">
                             ${u.is_active ? 'تعطيل الحساب' : 'تفعيل الحساب'}
                         </button>
+                        <button class="btn btn-sm" style="background:#dc2626;color:#fff;margin-right:6px;" onclick="deleteStaff(${u.id}, '${escapeHtml(u.full_name)}')">
+                            حذف
+                        </button>
                     ` : '<span style="font-size:12px;color:#94a3b8;">حسابك الحالي</span>'}
                 </td>
             </tr>
         `).join('');
     } catch (err) {
         console.error(err);
+    }
+}
+
+async function deleteStaff(userId, fullName) {
+    if (!confirm(`هل أنت متأكد من حذف الموظف "${fullName}"؟\nسيتم حذف حسابه نهائياً ولا يمكن التراجع.`)) return;
+    try {
+        const res = await api.delete(`/api/auth/staff/${userId}`);
+        showToast(res.message, 'success');
+        loadStaffList();
+    } catch (err) {
+        showToast(err.message || 'فشل في حذف الموظف', 'error');
     }
 }
 
@@ -169,6 +183,7 @@ window.loadShopSettings = loadShopSettings;
 window.saveShopSettingsForm = saveShopSettingsForm;
 window.loadStaffList = loadStaffList;
 window.toggleStaffStatus = toggleStaffStatus;
+window.deleteStaff = deleteStaff;
 window.openAddStaffModal = openAddStaffModal;
 window.closeAddStaffModal = closeAddStaffModal;
 window.saveNewStaff = saveNewStaff;

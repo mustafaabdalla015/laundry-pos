@@ -153,6 +153,45 @@ async function createStaff(req, res, next) {
 }
 
 /**
+ * Admin: Delete a staff user permanently
+ */
+async function deleteStaff(req, res, next) {
+    try {
+        const { id } = req.params;
+        const userId = parseInt(id, 10);
+
+        // Cannot delete yourself
+        if (userId === req.user.id) {
+            return res.status(400).json({
+                success: false,
+                message: 'لا يمكنك حذف حسابك الشخصي.'
+            });
+        }
+
+        // Check the user exists
+        const { rows: existing } = await pool.query('SELECT id, username FROM users WHERE id = $1', [userId]);
+        if (existing.length === 0) {
+            return res.status(404).json({ success: false, message: 'الموظف غير موجود.' });
+        }
+
+        // Nullify created_by references in orders/payments/expenses to preserve records
+        await pool.query('UPDATE orders SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE payments SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE expenses SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE order_status_history SET changed_by = NULL WHERE changed_by = $1', [userId]);
+
+        await pool.query('DELETE FROM users WHERE id = $1', [userId]);
+
+        res.json({
+            success: true,
+            message: `تم حذف الموظف "${existing[0].username}" بنجاح.`
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+/**
  * Admin: Toggle staff active state
  */
 async function toggleStaffStatus(req, res, next) {
@@ -193,4 +232,5 @@ module.exports = {
     listStaff,
     createStaff,
     toggleStaffStatus,
+    deleteStaff,
 };
