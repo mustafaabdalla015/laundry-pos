@@ -20,8 +20,8 @@ async function listCustomers(req, res, next) {
                 COUNT(o.id)::int as total_orders,
                 COALESCE(SUM(o.total_amount), 0.00)::numeric(10,2) as total_spent,
                 COALESCE(SUM(o.remaining_balance), 0.00)::numeric(10,2) as total_unpaid_balance
-            FROM customers c
-            LEFT JOIN orders o ON o.customer_id = c.id AND o.status != 'cancelled'
+            FROM laundry_pos.customers c
+            LEFT JOIN laundry_pos.orders o ON o.customer_id = c.id AND o.status != 'cancelled'
             ${whereClause}
             GROUP BY c.id
             ORDER BY c.updated_at DESC
@@ -46,7 +46,7 @@ async function getCustomer(req, res, next) {
         const { id } = req.params;
 
         const { rows: customerRows } = await pool.query(
-            'SELECT * FROM customers WHERE id = $1',
+            'SELECT * FROM laundry_pos.customers WHERE id = $1',
             [id]
         );
 
@@ -59,7 +59,7 @@ async function getCustomer(req, res, next) {
         // Fetch recent orders
         const { rows: recentOrders } = await pool.query(`
             SELECT id, order_number, status, total_amount, paid_amount, remaining_balance, payment_status, created_at, expected_delivery_date
-            FROM orders
+            FROM laundry_pos.orders
             WHERE customer_id = $1
             ORDER BY created_at DESC
             LIMIT 10
@@ -93,7 +93,7 @@ async function createCustomer(req, res, next) {
         const cleanPhone = phone.trim().replace(/\s+/g, '');
 
         const { rows } = await pool.query(`
-            INSERT INTO customers (name, phone, address, notes)
+            INSERT INTO laundry_pos.customers (name, phone, address, notes)
             VALUES ($1, $2, $3, $4)
             RETURNING *
         `, [
@@ -131,7 +131,7 @@ async function updateCustomer(req, res, next) {
         const cleanPhone = phone.trim().replace(/\s+/g, '');
 
         const { rows } = await pool.query(`
-            UPDATE customers
+            UPDATE laundry_pos.customers
             SET 
                 name = $1,
                 phone = $2,

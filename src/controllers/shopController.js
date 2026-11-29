@@ -5,11 +5,11 @@ const { pool } = require('../config/database');
  */
 async function getSettings(req, res, next) {
     try {
-        const { rows } = await pool.query('SELECT * FROM shop_settings WHERE id = 1');
+        const { rows } = await pool.query('SELECT * FROM laundry_pos.shop_settings WHERE id = 1');
         if (rows.length === 0) {
             // Create default row if missing
             const insertResult = await pool.query(`
-                INSERT INTO shop_settings (id, shop_name, phone, address, currency_symbol, receipt_footer, paper_size)
+                INSERT INTO laundry_pos.shop_settings (id, shop_name, phone, address, currency_symbol, receipt_footer, paper_size)
                 VALUES (1, 'مغسلة النقاء والأناقة الحديثة', '0551234567', 'المملكة العربية السعودية، الرياض', 'ر.س', 'شكراً لزيارتكم!', '80mm')
                 RETURNING *
             `);
@@ -48,7 +48,7 @@ async function updateSettings(req, res, next) {
         const parsedTaxRate = parseFloat(tax_rate || 0);
 
         const { rows } = await pool.query(`
-            UPDATE shop_settings
+            UPDATE laundry_pos.shop_settings
             SET 
                 shop_name = $1,
                 phone = $2,

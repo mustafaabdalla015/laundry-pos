@@ -6,7 +6,7 @@ const { pool } = require('../config/database');
 async function listServices(req, res, next) {
     try {
         const { active_only, category, search } = req.query;
-        let query = 'SELECT * FROM services_catalog WHERE 1=1';
+        let query = 'SELECT * FROM laundry_pos.services_catalog WHERE 1=1';
         const params = [];
 
         if (active_only === 'true') {
@@ -38,7 +38,7 @@ async function listServices(req, res, next) {
 async function getCategories(req, res, next) {
     try {
         const { rows } = await pool.query(
-            'SELECT DISTINCT category FROM services_catalog ORDER BY category ASC'
+            'SELECT DISTINCT category FROM laundry_pos.services_catalog ORDER BY category ASC'
         );
         const categories = rows.map(r => r.category);
         res.json({ success: true, categories });
@@ -70,7 +70,7 @@ async function createService(req, res, next) {
         }
 
         const { rows } = await pool.query(`
-            INSERT INTO services_catalog (name, category, service_type, price, sort_order, is_active)
+            INSERT INTO laundry_pos.services_catalog (name, category, service_type, price, sort_order, is_active)
             VALUES ($1, $2, $3, $4, $5, true)
             RETURNING *
         `, [
@@ -115,7 +115,7 @@ async function updateService(req, res, next) {
         }
 
         const { rows } = await pool.query(`
-            UPDATE services_catalog
+            UPDATE laundry_pos.services_catalog
             SET 
                 name = $1,
                 category = $2,
@@ -155,7 +155,7 @@ async function toggleService(req, res, next) {
     try {
         const { id } = req.params;
         const { rows } = await pool.query(`
-            UPDATE services_catalog
+            UPDATE laundry_pos.services_catalog
             SET is_active = NOT is_active, updated_at = CURRENT_TIMESTAMP
             WHERE id = $1
             RETURNING *
@@ -183,7 +183,7 @@ async function deleteService(req, res, next) {
     try {
         const { id } = req.params;
         const { rows } = await pool.query(`
-            UPDATE services_catalog
+            UPDATE laundry_pos.services_catalog
             SET is_active = false, updated_at = CURRENT_TIMESTAMP
             WHERE id = $1
             RETURNING *

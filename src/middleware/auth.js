@@ -30,7 +30,7 @@ async function requireAuth(req, res, next) {
         
         // Fetch active user from database
         const { rows } = await pool.query(
-            'SELECT id, username, full_name, role, is_active FROM users WHERE id = $1',
+            'SELECT id, username, full_name, role, is_active FROM laundry_pos.users WHERE id = $1',
             [decoded.id]
         );
 

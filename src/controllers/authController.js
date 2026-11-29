@@ -18,7 +18,7 @@ async function login(req, res, next) {
         }
 
         const { rows } = await pool.query(
-            'SELECT * FROM users WHERE username = $1',
+            'SELECT * FROM laundry_pos.users WHERE username = $1',
             [username.trim().toLowerCase()]
         );
 
@@ -104,7 +104,7 @@ function getMe(req, res) {
 async function listStaff(req, res, next) {
     try {
         const { rows } = await pool.query(
-            'SELECT id, username, full_name, role, is_active, created_at FROM users ORDER BY id ASC'
+            'SELECT id, username, full_name, role, is_active, created_at FROM laundry_pos.users ORDER BY id ASC'
         );
         res.json({ success: true, staff: rows });
     } catch (error) {
@@ -130,7 +130,7 @@ async function createStaff(req, res, next) {
         const passwordHash = await bcrypt.hash(password, 10);
 
         const { rows } = await pool.query(
-            `INSERT INTO users (username, password_hash, full_name, role, is_active)
+            `INSERT INTO laundry_pos.users (username, password_hash, full_name, role, is_active)
              VALUES ($1, $2, $3, $4, true)
              RETURNING id, username, full_name, role, is_active, created_at`,
             [username.trim().toLowerCase(), passwordHash, full_name.trim(), validRole]
@@ -169,18 +169,18 @@ async function deleteStaff(req, res, next) {
         }
 
         // Check the user exists
-        const { rows: existing } = await pool.query('SELECT id, username FROM users WHERE id = $1', [userId]);
+        const { rows: existing } = await pool.query('SELECT id, username FROM laundry_pos.users WHERE id = $1', [userId]);
         if (existing.length === 0) {
             return res.status(404).json({ success: false, message: 'الموظف غير موجود.' });
         }
 
         // Nullify created_by references in orders/payments/expenses to preserve records
-        await pool.query('UPDATE orders SET created_by = NULL WHERE created_by = $1', [userId]);
-        await pool.query('UPDATE payments SET created_by = NULL WHERE created_by = $1', [userId]);
-        await pool.query('UPDATE expenses SET created_by = NULL WHERE created_by = $1', [userId]);
-        await pool.query('UPDATE order_status_history SET changed_by = NULL WHERE changed_by = $1', [userId]);
+        await pool.query('UPDATE laundry_pos.orders SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE laundry_pos.payments SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE laundry_pos.expenses SET created_by = NULL WHERE created_by = $1', [userId]);
+        await pool.query('UPDATE laundry_pos.order_status_history SET changed_by = NULL WHERE changed_by = $1', [userId]);
 
-        await pool.query('DELETE FROM users WHERE id = $1', [userId]);
+        await pool.query('DELETE FROM laundry_pos.users WHERE id = $1', [userId]);
 
         res.json({
             success: true,
@@ -207,7 +207,7 @@ async function toggleStaffStatus(req, res, next) {
         }
 
         const { rows } = await pool.query(
-            `UPDATE users SET is_active = NOT is_active, updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING id, username, full_name, role, is_active`,
+            `UPDATE laundry_pos.users SET is_active = NOT is_active, updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING id, username, full_name, role, is_active`,
             [id]
         );
 

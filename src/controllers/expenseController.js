@@ -18,8 +18,8 @@ async function listExpenses(req, res, next) {
         const { category, from_date, to_date, limit = 50, offset = 0 } = req.query;
         let query = `
             SELECT e.*, u.full_name as creator_name
-            FROM expenses e
-            LEFT JOIN users u ON u.id = e.created_by
+            FROM laundry_pos.expenses e
+            LEFT JOIN laundry_pos.users u ON u.id = e.created_by
             WHERE 1=1
         `;
         const params = [];
@@ -91,7 +91,7 @@ async function createExpense(req, res, next) {
         const targetDate = expense_date ? new Date(expense_date) : new Date();
 
         const { rows } = await pool.query(`
-            INSERT INTO expenses (category, title, amount, expense_date, notes, created_by)
+            INSERT INTO laundry_pos.expenses (category, title, amount, expense_date, notes, created_by)
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *
         `, [
@@ -119,7 +119,7 @@ async function createExpense(req, res, next) {
 async function deleteExpense(req, res, next) {
     try {
         const { id } = req.params;
-        const { rows } = await pool.query('DELETE FROM expenses WHERE id = $1 RETURNING *', [id]);
+        const { rows } = await pool.query('DELETE FROM laundry_pos.expenses WHERE id = $1 RETURNING *', [id]);
         if (rows.length === 0) {
             return res.status(404).json({ success: false, message: 'سند المصروف غير موجود.' });
         }

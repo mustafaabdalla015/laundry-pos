@@ -27,7 +27,7 @@ async function createOrderTx(orderData, userId) {
         }
 
         // Verify customer exists
-        const customerCheck = await client.query('SELECT * FROM customers WHERE id = $1', [customer_id]);
+        const customerCheck = await client.query('SELECT * FROM laundry_pos.customers WHERE id = $1', [customer_id]);
         if (customerCheck.rows.length === 0) {
             throw new Error('العميل المحدد غير موجود.');
         }
@@ -69,7 +69,7 @@ async function createOrderTx(orderData, userId) {
         const subtotalAfterDiscount = Math.max(0, parseFloat((subtotal - parsedDiscount).toFixed(2)));
         
         // Fetch tax rate from settings
-        const settingsRes = await client.query('SELECT tax_rate FROM shop_settings WHERE id = 1');
+        const settingsRes = await client.query('SELECT tax_rate FROM laundry_pos.shop_settings WHERE id = 1');
         const taxRate = parseFloat(settingsRes.rows[0]?.tax_rate || 0);
         const taxAmount = parseFloat(((subtotalAfterDiscount * taxRate) / 100).toFixed(2));
         const totalAmount = parseFloat((subtotalAfterDiscount + taxAmount).toFixed(2));
@@ -97,7 +97,7 @@ async function createOrderTx(orderData, userId) {
 
         // 7. Insert Order
         const orderInsertQuery = `
-            INSERT INTO orders (
+            INSERT INTO laundry_pos.orders (
                 order_number, customer_id, status, total_items, subtotal, discount,
                 tax_amount, total_amount, paid_amount, remaining_balance, payment_status,
                 expected_delivery_date, notes, created_by
@@ -126,7 +126,7 @@ async function createOrderTx(orderData, userId) {
         // 8. Insert Order Items
         for (const item of processedItems) {
             await client.query(`
-                INSERT INTO order_items (
+                INSERT INTO laundry_pos.order_items (
                     order_id, service_id, item_name, service_type, quantity,
                     unit_price, line_total, condition_notes
                 ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
@@ -148,7 +148,7 @@ async function createOrderTx(orderData, userId) {
             const paymentNote = paymentType === 'full_payment' ? 'دفعة كاملة عند إنشاء الطلب' : 'عربون استلام الطلب';
 
             await client.query(`
-                INSERT INTO payments (
+                INSERT INTO laundry_pos.payments (
                     order_id, amount, payment_method, payment_type, notes, created_by
                 ) VALUES ($1, $2, $3, $4, $5, $6)
             `, [
@@ -163,7 +163,7 @@ async function createOrderTx(orderData, userId) {
 
         // 10. Insert Initial Status Audit Trail
         await client.query(`
-            INSERT INTO order_status_history (
+            INSERT INTO laundry_pos.order_status_history (
                 order_id, old_status, new_status, changed_by, notes
             ) VALUES ($1, NULL, 'received', $2, 'تم تسجيل الطلب واستلام الملابس في نقطة البيع')
         `, [order.id, userId || null]);
@@ -187,9 +187,9 @@ async function getOrderDetails(orderId) {
             c.phone as customer_phone,
             c.address as customer_address,
             u.full_name as creator_name
-        FROM orders o
-        JOIN customers c ON c.id = o.customer_id
-        LEFT JOIN users u ON u.id = o.created_by
+        FROM laundry_pos.orders o
+        JOIN laundry_pos.customers c ON c.id = o.customer_id
+        LEFT JOIN laundry_pos.users u ON u.id = o.created_by
         WHERE o.id = $1
     `;
     const { rows: orderRows } = await pool.query(orderQuery, [orderId]);
@@ -199,15 +199,15 @@ async function getOrderDetails(orderId) {
 
     // Fetch items
     const { rows: items } = await pool.query(
-        'SELECT * FROM order_items WHERE order_id = $1 ORDER BY id ASC',
+        'SELECT * FROM laundry_pos.order_items WHERE order_id = $1 ORDER BY id ASC',
         [orderId]
     );
 
     // Fetch payments
     const { rows: payments } = await pool.query(`
         SELECT p.*, u.full_name as recorder_name
-        FROM payments p
-        LEFT JOIN users u ON u.id = p.created_by
+        FROM laundry_pos.payments p
+        LEFT JOIN laundry_pos.users u ON u.id = p.created_by
         WHERE p.order_id = $1
         ORDER BY p.created_at ASC
     `, [orderId]);
@@ -215,8 +215,8 @@ async function getOrderDetails(orderId) {
     // Fetch status history
     const { rows: history } = await pool.query(`
         SELECT h.*, u.full_name as changed_by_name
-        FROM order_status_history h
-        LEFT JOIN users u ON u.id = h.changed_by
+        FROM laundry_pos.order_status_history h
+        LEFT JOIN laundry_pos.users u ON u.id = h.changed_by
         WHERE h.order_id = $1
         ORDER BY h.created_at ASC
     `, [orderId]);

@@ -39,9 +39,9 @@ async function listOrders(req, res, next) {
                 c.name as customer_name,
                 c.phone as customer_phone,
                 u.full_name as creator_name
-            FROM orders o
-            JOIN customers c ON c.id = o.customer_id
-            LEFT JOIN users u ON u.id = o.created_by
+            FROM laundry_pos.orders o
+            JOIN laundry_pos.customers c ON c.id = o.customer_id
+            LEFT JOIN laundry_pos.users u ON u.id = o.created_by
             WHERE 1=1
         `;
         const params = [];
@@ -121,8 +121,8 @@ async function lookupOrder(req, res, next) {
 
         const sql = `
             SELECT o.id, o.order_number, o.status, o.payment_status, o.total_amount, o.paid_amount, o.remaining_balance, o.created_at, o.expected_delivery_date, c.name as customer_name, c.phone as customer_phone
-            FROM orders o
-            JOIN customers c ON c.id = o.customer_id
+            FROM laundry_pos.orders o
+            JOIN laundry_pos.customers c ON c.id = o.customer_id
             WHERE o.order_number ILIKE $1 
                OR c.phone ILIKE $1
                OR c.name ILIKE $1
@@ -155,7 +155,7 @@ async function getReceiptData(req, res, next) {
             return res.status(404).json({ success: false, message: 'الطلب غير موجود.' });
         }
 
-        const { rows: settingsRows } = await pool.query('SELECT * FROM shop_settings WHERE id = 1');
+        const { rows: settingsRows } = await pool.query('SELECT * FROM laundry_pos.shop_settings WHERE id = 1');
         const shopSettings = settingsRows[0] || {};
 
         res.json({
@@ -186,7 +186,7 @@ async function updateOrderStatus(req, res, next) {
         }
 
         const result = await withTransaction(async (client) => {
-            const { rows: currentRows } = await client.query('SELECT * FROM orders WHERE id = $1', [id]);
+            const { rows: currentRows } = await client.query('SELECT * FROM laundry_pos.orders WHERE id = $1', [id]);
             if (currentRows.length === 0) {
                 throw new Error('الطلب غير موجود.');
             }
@@ -200,7 +200,7 @@ async function updateOrderStatus(req, res, next) {
             }
 
             const updateQuery = `
-                UPDATE orders
+                UPDATE laundry_pos.orders
                 SET 
                     status = $1,
                     delivered_at = $2,
@@ -213,7 +213,7 @@ async function updateOrderStatus(req, res, next) {
 
             // Add to audit trail
             await client.query(`
-                INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, notes)
+                INSERT INTO laundry_pos.order_status_history (order_id, old_status, new_status, changed_by, notes)
                 VALUES ($1, $2, $3, $4, $5)
             `, [
                 id,
@@ -245,7 +245,7 @@ async function settlePickup(req, res, next) {
         const { amount, payment_method = 'cash', notes = '' } = req.body;
 
         const result = await withTransaction(async (client) => {
-            const { rows: orderRows } = await client.query('SELECT * FROM orders WHERE id = $1', [id]);
+            const { rows: orderRows } = await client.query('SELECT * FROM laundry_pos.orders WHERE id = $1', [id]);
             if (orderRows.length === 0) {
                 throw new Error('الطلب غير موجود.');
             }
@@ -272,7 +272,7 @@ async function settlePickup(req, res, next) {
             // Record payment if collection amount > 0
             if (collectAmount > 0) {
                 await client.query(`
-                    INSERT INTO payments (order_id, amount, payment_method, payment_type, notes, created_by)
+                    INSERT INTO laundry_pos.payments (order_id, amount, payment_method, payment_type, notes, created_by)
                     VALUES ($1, $2, $3, 'pickup_settlement', $4, $5)
                 `, [
                     id,
@@ -289,7 +289,7 @@ async function settlePickup(req, res, next) {
 
             // Update order status to delivered
             const updateRes = await client.query(`
-                UPDATE orders
+                UPDATE laundry_pos.orders
                 SET 
                     paid_amount = $1,
                     remaining_balance = $2,
@@ -303,7 +303,7 @@ async function settlePickup(req, res, next) {
 
             // Add history
             await client.query(`
-                INSERT INTO order_status_history (order_id, old_status, new_status, changed_by, notes)
+                INSERT INTO laundry_pos.order_status_history (order_id, old_status, new_status, changed_by, notes)
                 VALUES ($1, $2, 'delivered', $3, $4)
             `, [
                 id,
@@ -335,8 +335,8 @@ async function getWorkflowBoard(req, res, next) {
                 o.*,
                 c.name as customer_name,
                 c.phone as customer_phone
-            FROM orders o
-            JOIN customers c ON c.id = o.customer_id
+            FROM laundry_pos.orders o
+            JOIN laundry_pos.customers c ON c.id = o.customer_id
             WHERE o.status IN ('received', 'washing', 'ironing', 'ready')
             ORDER BY o.created_at ASC
         `;
@@ -372,7 +372,7 @@ async function getWorkflowBoard(req, res, next) {
 async function deleteOrder(req, res, next) {
     try {
         const { id } = req.params;
-        const { rows } = await pool.query('DELETE FROM orders WHERE id = $1 RETURNING order_number', [id]);
+        const { rows } = await pool.query('DELETE FROM laundry_pos.orders WHERE id = $1 RETURNING order_number', [id]);
         if (rows.length === 0) {
             return res.status(404).json({ success: false, message: 'الطلب غير موجود.' });
         }

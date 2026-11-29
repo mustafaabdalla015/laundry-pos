@@ -15,7 +15,7 @@ async function generateOrderNumber(client) {
     const prefix = `ORD-${year}${month}${day}-`;
 
     const result = await client.query(
-        `SELECT order_number FROM orders WHERE order_number LIKE $1 ORDER BY id DESC LIMIT 1`,
+        `SELECT order_number FROM laundry_pos.orders WHERE order_number LIKE $1 ORDER BY id DESC LIMIT 1`,
         [`${prefix}%`]
     );
 

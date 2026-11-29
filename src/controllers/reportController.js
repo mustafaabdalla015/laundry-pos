@@ -16,7 +16,7 @@ async function getDashboardSummary(req, res, next) {
                 COUNT(*)::int as today_orders_count,
                 COALESCE(SUM(total_amount), 0.00)::numeric(10,2) as today_sales_total,
                 COALESCE(SUM(paid_amount), 0.00)::numeric(10,2) as today_orders_paid
-            FROM orders
+            FROM laundry_pos.orders
             WHERE created_at >= $1 AND status != 'cancelled'
         `, [todayStart]);
 
@@ -24,7 +24,7 @@ async function getDashboardSummary(req, res, next) {
         const todayCollectionsRes = await pool.query(`
             SELECT 
                 COALESCE(SUM(amount), 0.00)::numeric(10,2) as today_collected_cash
-            FROM payments
+            FROM laundry_pos.payments
             WHERE created_at >= $1
         `, [todayStart]);
 
@@ -32,7 +32,7 @@ async function getDashboardSummary(req, res, next) {
         const todayExpensesRes = await pool.query(`
             SELECT 
                 COALESCE(SUM(amount), 0.00)::numeric(10,2) as today_expenses_total
-            FROM expenses
+            FROM laundry_pos.expenses
             WHERE expense_date = CURRENT_DATE
         `, []);
 
@@ -41,14 +41,14 @@ async function getDashboardSummary(req, res, next) {
             SELECT 
                 COALESCE(SUM(remaining_balance), 0.00)::numeric(10,2) as total_receivables,
                 COUNT(CASE WHEN remaining_balance > 0 THEN 1 END)::int as unpaid_orders_count
-            FROM orders
+            FROM laundry_pos.orders
             WHERE status != 'cancelled'
         `);
 
         // 5. Orders count by status
         const statusCountsRes = await pool.query(`
             SELECT status, COUNT(*)::int as count
-            FROM orders
+            FROM laundry_pos.orders
             GROUP BY status
         `);
 
@@ -70,7 +70,7 @@ async function getDashboardSummary(req, res, next) {
         // 6. Overdue orders count (expected date passed & not delivered/cancelled)
         const overdueRes = await pool.query(`
             SELECT COUNT(*)::int as overdue_count
-            FROM orders
+            FROM laundry_pos.orders
             WHERE expected_delivery_date < CURRENT_TIMESTAMP
               AND status NOT IN ('delivered', 'cancelled')
         `);
@@ -78,8 +78,8 @@ async function getDashboardSummary(req, res, next) {
         // 7. Recent 5 orders
         const recentOrdersRes = await pool.query(`
             SELECT o.*, c.name as customer_name, c.phone as customer_phone
-            FROM orders o
-            JOIN customers c ON c.id = o.customer_id
+            FROM laundry_pos.orders o
+            JOIN laundry_pos.customers c ON c.id = o.customer_id
             ORDER BY o.created_at DESC
             LIMIT 5
         `);
@@ -142,7 +142,7 @@ async function getFinancialReport(req, res, next) {
                 COALESCE(SUM(tax_amount), 0.00)::numeric(10,2) as total_tax,
                 COALESCE(SUM(total_amount), 0.00)::numeric(10,2) as net_sales,
                 COALESCE(SUM(remaining_balance), 0.00)::numeric(10,2) as pending_receivables
-            FROM orders
+            FROM laundry_pos.orders
             WHERE created_at >= $1::timestamptz 
               AND created_at <= ($2 || ' 23:59:59')::timestamptz
               AND status != 'cancelled'
@@ -154,7 +154,7 @@ async function getFinancialReport(req, res, next) {
                 payment_method,
                 COALESCE(SUM(amount), 0.00)::numeric(10,2) as total_amount,
                 COUNT(*)::int as count
-            FROM payments
+            FROM laundry_pos.payments
             WHERE created_at >= $1::timestamptz 
               AND created_at <= ($2 || ' 23:59:59')::timestamptz
             GROUP BY payment_method
@@ -182,7 +182,7 @@ async function getFinancialReport(req, res, next) {
                 category,
                 COALESCE(SUM(amount), 0.00)::numeric(10,2) as total_amount,
                 COUNT(*)::int as count
-            FROM expenses
+            FROM laundry_pos.expenses
             WHERE expense_date >= $1::date AND expense_date <= $2::date
             GROUP BY category
             ORDER BY total_amount DESC
@@ -209,18 +209,18 @@ async function getFinancialReport(req, res, next) {
             FROM generate_series($1::date, $2::date, '1 day'::interval) d
             LEFT JOIN (
                 SELECT created_at::date as order_day, SUM(total_amount) as sales
-                FROM orders
+                FROM laundry_pos.orders
                 WHERE status != 'cancelled'
                 GROUP BY created_at::date
             ) o ON o.order_day = d::date
             LEFT JOIN (
                 SELECT created_at::date as pay_day, SUM(amount) as collected
-                FROM payments
+                FROM laundry_pos.payments
                 GROUP BY created_at::date
             ) p ON p.pay_day = d::date
             LEFT JOIN (
                 SELECT expense_date, SUM(amount) as expenses
-                FROM expenses
+                FROM laundry_pos.expenses
                 GROUP BY expense_date
             ) e ON e.expense_date = d::date
             ORDER BY d ASC
@@ -264,8 +264,8 @@ async function getOverdueOrders(req, res, next) {
                 c.name as customer_name,
                 c.phone as customer_phone,
                 ROUND(EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - o.expected_delivery_date))/3600)::int as hours_overdue
-            FROM orders o
-            JOIN customers c ON c.id = o.customer_id
+            FROM laundry_pos.orders o
+            JOIN laundry_pos.customers c ON c.id = o.customer_id
             WHERE o.expected_delivery_date < CURRENT_TIMESTAMP
               AND o.status NOT IN ('delivered', 'cancelled')
             ORDER BY o.expected_delivery_date ASC
