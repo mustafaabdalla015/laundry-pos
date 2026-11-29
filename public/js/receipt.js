@@ -213,17 +213,21 @@ function renderReceiptHTML() {
         </div>
     `;
 
-    // Render in modal preview
+    // Render in modal preview only
     const previewContainer = document.getElementById('receipt-preview-content');
     if (previewContainer) {
         previewContainer.innerHTML = receiptHtml;
     }
 
-    // Render in print section
-    const printSection = document.getElementById('print-section');
-    if (printSection) {
-        printSection.innerHTML = receiptHtml;
+    // Keep a hidden copy for the print window to clone
+    let printSection = document.getElementById('print-section');
+    if (!printSection) {
+        printSection = document.createElement('div');
+        printSection.id = 'print-section';
+        printSection.style.display = 'none';
+        document.body.appendChild(printSection);
     }
+    printSection.innerHTML = receiptHtml;
 
     // Update paper size buttons
     const btn80 = document.getElementById('btn-receipt-80mm');
@@ -235,10 +239,66 @@ function renderReceiptHTML() {
 }
 
 /**
- * Execute native print
+ * Execute native print — opens a dedicated print window with receipt HTML only
  */
 function printReceipt() {
-    window.print();
+    if (!currentReceiptData) return;
+
+    const printSection = document.getElementById('print-section');
+    const receiptHTML = printSection ? printSection.innerHTML : '';
+
+    // Grab the receipt CSS link href so the popup can load it
+    const receiptCssLink = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+        .find(l => l.href && l.href.includes('receipt.css'));
+    const receiptCssHref = receiptCssLink ? receiptCssLink.href : '/css/receipt.css';
+
+    const googleFontLink = `<link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">`;
+
+    const printWin = window.open('', '_blank', 'width=400,height=700,toolbar=0,menubar=0,scrollbars=1');
+    if (!printWin) {
+        showToast('يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة', 'error');
+        return;
+    }
+
+    printWin.document.write(`<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة - ${currentReceiptData.order?.order_number || ''}</title>
+    ${googleFontLink}
+    <link rel="stylesheet" href="${receiptCssHref}">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            margin: 0;
+            padding: 0;
+        }
+        @media print {
+            body * { visibility: visible !important; }
+            @page { margin: 0; size: auto; }
+        }
+    </style>
+</head>
+<body>
+    ${receiptHTML}
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+                window.onafterprint = function() { window.close(); };
+            }, 600);
+        };
+    <\/script>
+</body>
+</html>`);
+
+    printWin.document.close();
 }
 
 function closeReceiptModal() {
