@@ -13,14 +13,7 @@ VALUES (
     'شكراً لزيارتكم واختياركم لمغسلتنا! نسعد بخدمتكم دائماً.\nيرجى إبراز هذا الإيصال أو مسح رمز الاستجابة السريعة (QR) عند الاستلام.\nتخلي المغسلة مسؤوليتها عن أي ملابس لم يستلمها أصحابها بعد انقضاء 30 يوماً.',
     '80mm'
 )
-ON CONFLICT (id) DO UPDATE SET
-    shop_name = EXCLUDED.shop_name,
-    phone = EXCLUDED.phone,
-    address = EXCLUDED.address,
-    currency_symbol = EXCLUDED.currency_symbol,
-    tax_number = EXCLUDED.tax_number,
-    receipt_footer = EXCLUDED.receipt_footer,
-    paper_size = EXCLUDED.paper_size;
+ON CONFLICT (id) DO NOTHING;
 
 -- 2. حسابات المستخدمين الأولية
 INSERT INTO users (username, password_hash, full_name, role, is_active)
