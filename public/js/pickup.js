@@ -162,7 +162,7 @@ function renderActivePickupOrder() {
             </div>
 
             <!-- Financial Summary Box -->
-            <div style="background:#f1f5f9;border-radius:8px;padding:16px;margin-bottom:20px;display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;text-align:center;">
+            <div class="responsive-grid-3" style="background:#f1f5f9;border-radius:8px;padding:16px;margin-bottom:20px;text-align:center;">
                 <div>
                     <div style="font-size:12px;color:#64748b;">إجمالي الفاتورة</div>
                     <div style="font-size:18px;font-weight:800;">${parseFloat(order.total_amount).toFixed(2)} ${currency}</div>

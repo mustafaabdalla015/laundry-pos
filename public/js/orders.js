@@ -131,7 +131,7 @@ async function openOrderDetailsModal(orderId) {
                 </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;background:#f8fafc;padding:12px;border-radius:8px;">
+            <div class="responsive-grid-2 gap-sm" style="margin-bottom:16px;background:#f8fafc;padding:12px;border-radius:8px;">
                 <div>
                     <div><strong>الحالة الحالية:</strong> <span class="badge ${order.status_info?.badgeClass || ''}">${order.status_info?.label || order.status}</span></div>
                     <div style="margin-top:4px;"><strong>حالة السداد:</strong> <span class="badge ${order.payment_status_info?.badgeClass || ''}">${order.payment_status_info?.label || order.payment_status}</span></div>
@@ -147,17 +147,19 @@ async function openOrderDetailsModal(orderId) {
             <!-- Items Table -->
             <div style="margin-bottom:16px;">
                 <h4 style="font-size:13.5px;font-weight:700;margin-bottom:6px;">بنود الملابس (${order.total_items} قطعة):</h4>
-                <table class="data-table" style="font-size:12.5px;">
-                    <thead>
-                        <tr>
-                            <th>القطعة / الخدمة والملاحظات</th>
-                            <th style="text-align:center;">العدد</th>
-                            <th style="text-align:center;">السعر</th>
-                            <th style="text-align:left;">المجموع</th>
-                        </tr>
-                    </thead>
-                    <tbody>${itemsHtml}</tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="data-table" style="font-size:12.5px;">
+                        <thead>
+                            <tr>
+                                <th>القطعة / الخدمة والملاحظات</th>
+                                <th style="text-align:center;">العدد</th>
+                                <th style="text-align:center;">السعر</th>
+                                <th style="text-align:left;">المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody>${itemsHtml}</tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Manual Status Changer -->
@@ -174,7 +176,7 @@ async function openOrderDetailsModal(orderId) {
             </div>
 
             <!-- Payments & History -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="responsive-grid-2 gap-md">
                 <div style="background:#ffffff;border:1px solid #e2e8f0;padding:12px;border-radius:8px;">
                     <h5 style="font-size:13px;font-weight:700;margin-bottom:6px;">سجل الدفعات والتحصيلات:</h5>
                     ${paymentsHtml}
