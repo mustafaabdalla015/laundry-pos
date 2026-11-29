@@ -21,6 +21,9 @@ const reportRoutes = require('./routes/reportRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust Render's reverse proxy for HTTPS & cookies
+app.set('trust proxy', 1);
+
 // Middleware
 app.use(morgan('dev'));
 app.use(cors({ origin: true, credentials: true }));
@@ -69,10 +72,10 @@ async function startServer() {
         await migrate();
         await seed();
 
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log(`====================================================`);
             console.log(`🧺 نظام إدارة المغاسل المتكامل (نقطة البيع والتشغيل)`);
-            console.log(`🌐 الخادم يعمل على: http://localhost:${PORT}`);
+            console.log(`🌐 الخادم يعمل على: http://0.0.0.0:${PORT}`);
             console.log(`👤 مدير النظام: admin / كلمة المرور: admin123`);
             console.log(`👤 الكاشير: cashier / كلمة المرور: cashier123`);
             console.log(`====================================================`);

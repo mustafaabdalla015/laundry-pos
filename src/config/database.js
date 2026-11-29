@@ -3,20 +3,25 @@ const { Pool } = require('pg');
 
 const connectionString = process.env.DATABASE_URL || 'postgresql://mustafa@localhost:5432/submission_form';
 
-// Automatically detect if SSL is required (e.g. Supabase, Render, Neon, Heroku)
-const isCloudDatabase = 
+// Enable SSL in production (e.g. Render + Supabase) or when connecting to known cloud DB hosts
+const isCloudDatabase =
     connectionString.includes('supabase.com') ||
     connectionString.includes('pooler.supabase.com') ||
+    connectionString.includes('supabase.co') ||
     connectionString.includes('render.com') ||
     connectionString.includes('neon.tech') ||
-    process.env.DB_SSL === 'true';
+    connectionString.includes('sslmode=require') ||
+    process.env.DB_SSL === 'true' ||
+    process.env.NODE_ENV === 'production';
+
+const useSSL = process.env.DB_SSL === 'false' ? false : isCloudDatabase;
 
 const pool = new Pool({
     connectionString,
-    ssl: isCloudDatabase ? { rejectUnauthorized: false } : false,
+    ssl: useSSL ? { rejectUnauthorized: false } : false,
     max: 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {
